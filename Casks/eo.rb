@@ -6,25 +6,25 @@ cask "eo" do
     end
   end
 
-  version "0.2.1"
+  version "0.3.0"
 
   on_macos do
     on_arm do
-      sha256 "aaf143d4fcefebfa98d47db79e14ff2e0024523c34c99e9dff5e9ee67ce107ff"
+      sha256 "efdcc198b368b8455362cc430c97c2fa5dcaca552c20e3878aecb6164654dd0a"
       url "https://github.com/evangelischeomroep/eo-cli/releases/download/v#{version}/eo_darwin_arm64.tar.gz"
     end
     on_intel do
-      sha256 "16d1be9be79922de6d06d6ab07ec412e29e344100c508f545c43a183b8b1a0fd"
+      sha256 "bba4428c90a0e20be91b9187f33f0c0e22e9ad6c2eb146c1556accbfd55d947a"
       url "https://github.com/evangelischeomroep/eo-cli/releases/download/v#{version}/eo_darwin_amd64.tar.gz"
     end
   end
   on_linux do
     on_arm do
-      sha256 "03829284306fde9ba06ecd112082146973da9871b42ba90742e22234a92ecba4"
+      sha256 "352bcbd71c3a22eda33e440bf80b6882163bf7101e1205c7ef4455d167ce1635"
       url "https://github.com/evangelischeomroep/eo-cli/releases/download/v#{version}/eo_linux_arm64.tar.gz"
     end
     on_intel do
-      sha256 "8b184940133e52a5d7c1c232778d3f504b0aa9fd066821ddd223b0c95297ee9c"
+      sha256 "ba023dee4105f28f0b632dbada15ef2b64856069f4fc67eea0a9b17cce03600d"
       url "https://github.com/evangelischeomroep/eo-cli/releases/download/v#{version}/eo_linux_amd64.tar.gz"
     end
   end
@@ -36,7 +36,7 @@ cask "eo" do
   livecheck do
     skip "Auto-generated on release."
   end
-  depends_on formula: [
+  depends_on cask: [
       "azure-cli",
     ]
 
@@ -45,5 +45,5 @@ cask "eo" do
   generate_completions_from_executable "eo", "completion",
     shells: [:bash, :fish, :zsh]
 
-  # No zap stanza required
+  zap :not_required
 end

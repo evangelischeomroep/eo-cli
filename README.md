@@ -26,7 +26,15 @@ brew tap evangelischeomroep/eo-cli https://github.com/evangelischeomroep/eo-cli
 brew install --cask evangelischeomroep/eo-cli/eo
 ```
 
-Homebrew also installs the Azure CLI dependency and shell completions. Sign in before using `eo`:
+Homebrew also installs the Azure CLI (as the `azure-cli` cask) and shell completions.
+
+If you already have the Azure CLI as a Homebrew formula, remove it first, because the formula and the cask both install `az` and would clash:
+
+```bash
+brew uninstall --formula azure-cli
+```
+
+Sign in before using `eo`:
 
 ```bash
 az login

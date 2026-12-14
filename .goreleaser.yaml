@@ -35,7 +35,7 @@ homebrew_casks:
     homepage: https://github.com/evangelischeomroep/eo-cli
     description: Developer CLI for Evangelische Omroep
     dependencies:
-      - formula: azure-cli
+      - cask: azure-cli
     generate_completions_from_executable:
       executable: eo
       args:
